@@ -1,12 +1,24 @@
 package main
 
-import(
+import (
 	"log"
+
 	"github.com/gin-gonic/gin"
 	"github.com/hachahine/go_drive/internal/controller"
+	"github.com/hachahine/go_drive/internal/storage"
 )
 
-func main(){
+func main() {
+
+	db, err := storage.InitDb()
+	if err != nil {
+		panic(err)
+	}
+	log.Print("Conn")
+
+	defer storage.CloseDb(db)
+
+
 	
 	router := gin.Default()
 
